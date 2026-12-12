@@ -1,5 +1,6 @@
-# VeriFyre
+
 VeriFyre is an AI-powered digital safety shield that detects phishing websites, identifies UPI/SMS fraud, and verifies news claims using machine learning, threat intelligence, and Gemini AI, with multilingual support.
+
 
 
 
@@ -270,3 +271,11 @@ It also provided an opportunity to work with browser extension development, API 
 ---
 
 **VeriFyre – Think Before You Click. Verify Before You Trust.**
+
+## 🌐 Explore VeriFyre
+
+**Visit the interactive project website to explore the complete development journey, technical architecture, challenges, solutions and testing process.**
+
+### 🚀 [Open VeriFyre Interactive Website](https://nitikadavar08.github.io/VeriFyre/)
+
+---
