@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VeriFyre</title>
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="brand-header">
+      <img class="brand-logo" src="logo.png" alt="VeriFyre shield logo">
+      <div class="brand-copy">
+        <h1>VeriFyre</h1>
+        <p>YOUR DIGITAL TRUST SHIELD</p>
+      </div>
+      <div class="header-actions">
+        <button id="settingsToggle" class="settings-button" type="button" aria-label="Open settings" title="Settings">⚙</button>
+        <span class="brand-status" aria-label="Protection active"><span></span><span data-i18n="active">ACTIVE</span></span>
+      </div>
+    </header>
+
+    <section id="settingsPanel" class="settings-panel" hidden>
+      <div class="settings-title" data-i18n="settings">Settings</div>
+      <label for="languageSelect" data-i18n="preferredLanguage">Preferred language</label>
+      <select id="languageSelect" class="language-select">
+        <option value="hinglish">Hinglish (Hindi + English)</option>
+        <option value="hi">हिन्दी (Hindi)</option>
+        <option value="en">English</option>
+        <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+        <option value="bn">বাংলা (Bengali)</option>
+        <option value="ta">தமிழ் (Tamil)</option>
+        <option value="te">తెలుగు (Telugu)</option>
+        <option value="mr">मराठी (Marathi)</option>
+      </select>
+      <p class="settings-note" data-i18n="languageNote">Your choice is saved on this browser.</p>
+    </section>
+
+    <section class="intro-strip">
+      <span class="intro-icon">✦</span>
+      <p data-i18n="intro">One place to check websites, messages and news.</p>
+    </section>
+
+    <section class="section-card">
+      <div class="section-heading">
+        <span class="section-number">01</span>
+        <div>
+          <h2 data-i18n="websiteProtection">Website Protection</h2>
+          <p data-i18n="liveCheck">Live check of the current tab</p>
+        </div>
+        <span class="heading-icon">⌁</span>
+      </div>
+      <div id="urlResult" class="result-box">Checking the current website status...</div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-heading">
+        <span class="section-number">02</span>
+        <div>
+          <h2 data-i18n="newsVerification">News Verification</h2>
+          <p data-i18n="checkClaim">Check a claim or a screenshot</p>
+        </div>
+        <span class="heading-icon">◈</span>
+      </div>
+      <label for="newsText" data-i18n="newsClaim">News claim</label>
+      <textarea id="newsText" rows="3" placeholder="Paste a news claim or viral message..." data-i18n-placeholder="newsPlaceholder"></textarea>
+      <label for="newsImage" data-i18n="screenshotOptional">Screenshot (optional)</label>
+      <input type="file" id="newsImage" accept="image/*">
+      <button id="verifyBtn" class="action-button" data-i18n="verifyGemini">Verify with Gemini <span>→</span></button>
+      <div id="newsResult" class="result-box" style="display:none;"></div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-heading">
+        <span class="section-number">03</span>
+        <div>
+          <h2 data-i18n="upiDetection">UPI Fraud Detection</h2>
+          <p data-i18n="scanPayments">Scan suspicious payment messages</p>
+        </div>
+        <span class="heading-icon">₹</span>
+      </div>
+      <label for="upiText" data-i18n="upiSms">UPI / bank SMS</label>
+      <textarea id="upiText" rows="3" placeholder="Paste a suspicious UPI or bank SMS..." data-i18n-placeholder="upiPlaceholder"></textarea>
+      <button id="upiBtn" class="action-button secondary" data-i18n="scanTransaction">Scan Transaction <span>→</span></button>
+      <div id="upiResult" class="result-box" style="display:none;"></div>
+    </section>
+
+    <footer class="app-footer">
+      <span data-i18n="footerTagline">VERIFY BEFORE YOU TRUST</span>
+      <span>VeriFyre Shield</span>
+    </footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

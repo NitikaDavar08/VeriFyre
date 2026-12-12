@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "VeriFyre - Fraud & Truth Shield",
+  "version": "1.3",
+  "description": "Checks website URLs, UPI messages, and news claims with VeriFyre.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://verifyre-backend.onrender.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Open VeriFyre Shield"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_end"
+    }
+  ]
+}
