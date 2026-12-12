@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeriFyre — Project Journey Map</title>
+<style>
+:root{
+ --coffee:#2b1d18;--espresso:#3a2922;--mocha:#6e5142;--latte:#b99576;
+ --cream:#f5efe5;--paper:#fffaf2;--ink:#2b211c;--muted:#806f62;
+ --sage:#7c927b;--sage2:#dce6d7;--gold:#d4aa68;--rose:#b77b69;
+ --line:#e3d6c6;--shadow:0 14px 36px rgba(52,34,24,.12)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--coffee);color:var(--cream);padding:22px clamp(18px,5vw,70px) 26px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #80614c;border-radius:50%;right:-100px;top:-210px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
+.topline{display:flex;justify-content:space-between;gap:20px;align-items:center;position:relative;z-index:1}
+.brand{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#d9bd9c;font-weight:800}
+.tag{border:1px solid #8e735e;border-radius:30px;padding:7px 12px;font-size:11px;color:#ead9c6}
+h1{font-family:Georgia,serif;font-size:clamp(36px,6vw,68px);line-height:.98;font-weight:500;max-width:850px;margin:34px 0 14px;position:relative;z-index:1}
+h1 em{color:#d8b58d;font-style:normal}
+header p{max-width:720px;color:#ddcfc1;line-height:1.65;font-size:15px;position:relative;z-index:1}
+.header-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative;z-index:1}
+.pill{background:#ffffff12;border:1px solid #ffffff25;padding:8px 12px;border-radius:30px;font-size:12px;color:#f3e8da}
+main{max-width:1240px;margin:auto;padding:28px clamp(14px,4vw,48px) 70px}
+.intro{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin:8px 0 28px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.panel h2,.section-title{font-family:Georgia,serif;font-weight:500;font-size:25px;margin:0 0 9px;color:var(--coffee)}
+.panel p{color:var(--muted);line-height:1.6;margin:0;font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.legend span{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.progress-wrap{display:flex;align-items:center;gap:12px;margin-top:14px}
+.progress{height:8px;background:#eee3d6;border-radius:20px;overflow:hidden;flex:1}
+.progress b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sage),var(--gold));transition:width .3s}
+#progressText{font-size:12px;color:var(--mocha);font-weight:700;white-space:nowrap}
+.journey-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:34px 0 12px}
+.journey-head p{margin:0;color:var(--muted);font-size:13px}
+button{font:inherit;cursor:pointer}
+.reset{border:1px solid var(--line);background:#fff8ef;color:var(--mocha);border-radius:30px;padding:8px 13px;font-size:12px}
+.scene{position:relative;background:linear-gradient(180deg,#e8eddf 0%,#f2eadc 62%,#e9dfcf 100%);border:1px solid #d7d5c4;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);padding:24px 18px 30px}
+.scene svg.landscape{position:absolute;inset:0;width:100%;height:100%;opacity:.78;pointer-events:none}
+.path{position:absolute;left:50%;top:0;width:54%;height:100%;transform:translateX(-50%);pointer-events:none;opacity:.95}
+.path svg{width:100%;height:100%}
+.stops{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:24px 10%;max-width:920px;margin:0 auto}
+.stop{position:relative;min-height:185px}
+.stop:nth-child(odd){padding-right:15%}
+.stop:nth-child(even){padding-left:15%;margin-top:65px}
+.stop-card{background:rgba(255,250,242,.96);border:1px solid #d9c9b6;border-radius:17px;padding:15px 16px;box-shadow:0 9px 20px #4b38221a;position:relative;transition:.2s}
+.stop-card:hover{transform:translateY(-3px);box-shadow:0 14px 26px #4b382226}
+.stop-card:before{content:"";position:absolute;top:-8px;left:18px;width:48px;height:16px;border-radius:50%;background:#fffaf2;border-top:1px solid #d9c9b6}
+.stop-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.num{background:var(--coffee);color:#fff2df;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.stage{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--sage);font-weight:800;flex:1}
+.status{font-size:9px;padding:4px 7px;border-radius:20px;background:#eee5d9;color:#806b58;white-space:nowrap}
+.status.done{background:#e0eadb;color:#47664b}
+.status.pending{background:#f5e6d9;color:#98613e}
+.stop h3{font-family:Georgia,serif;font-weight:600;font-size:19px;line-height:1.15;color:var(--coffee);margin:2px 0 8px}
+.question{background:#f1e8dc;border-left:3px solid var(--gold);padding:8px 10px;border-radius:0 9px 9px 0;color:#5c4536;font-size:12px;line-height:1.45;margin:8px 0}
+.solution{font-size:12px;color:#4d5f4b;line-height:1.5}
+.solution b{color:#49664a}
+.mini{font-size:11px;color:var(--muted);line-height:1.5;margin-top:7px}
+.detail-btn{margin-top:10px;border:0;background:var(--coffee);color:#fff1df;border-radius:22px;padding:7px 11px;font-size:11px}
+.thought{position:absolute;z-index:3;max-width:180px;background:#fffdf7;border:1px dashed #b99b7c;border-radius:20px;padding:9px 12px;color:#71533f;font-size:11px;line-height:1.4;box-shadow:0 5px 14px #4c38221c}
+.thought:after,.thought:before{content:"";position:absolute;border-radius:50%;background:#fffdf7;border:1px dashed #b99b7c}
+.thought:after{width:10px;height:10px;bottom:-10px;left:22px}
+.thought:before{width:5px;height:5px;bottom:-17px;left:17px}
+.thought.t1{left:3%;top:13%}.thought.t2{right:3%;top:30%}.thought.t3{left:3%;top:58%}
+.girl{position:absolute;z-index:4;left:50%;top:47%;transform:translate(-50%,-50%);width:105px;filter:drop-shadow(0 8px 5px #4a392c30);pointer-events:none}
+.girl-label{position:absolute;z-index:4;left:50%;top:calc(47% + 63px);transform:translateX(-50%);font-size:10px;color:#5c4637;background:#fffaf0dd;padding:5px 9px;border-radius:20px;white-space:nowrap}
+.modal{position:fixed;inset:0;background:#211711aa;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modal.open{display:flex}
+.modal-box{background:var(--paper);border-radius:22px;max-width:640px;width:100%;padding:24px;box-shadow:0 25px 80px #0005;max-height:85vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.modal h2{font-family:Georgia,serif;font-size:27px;color:var(--coffee);margin:0 0 12px}
+.close{border:0;background:#eee4d8;border-radius:50%;width:32px;height:32px;color:var(--coffee);font-size:18px}
+.modal h4{margin:18px 0 6px;color:var(--sage);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.modal p{color:#5f5147;line-height:1.65;font-size:14px;margin:0}
+footer{background:var(--coffee);color:#e8d9c8;padding:25px clamp(18px,5vw,70px);font-size:12px;line-height:1.6}
+footer b{color:#fff3e4}
+@media(max-width:760px){
+ .intro{grid-template-columns:1fr}.scene{padding:18px 12px 24px}
+ .stops{grid-template-columns:1fr;gap:15px;max-width:520px}
+ .stop:nth-child(odd),.stop:nth-child(even){padding:0;margin:0}
+ .stop{min-height:auto}
+ .path{left:20px;transform:none;width:25px;opacity:.25}
+ .thought{position:relative;display:inline-block;left:auto!important;right:auto!important;top:auto!important;margin:5px 3px 12px;max-width:46%}
+ .girl,.girl-label{display:none}
+ .journey-head{align-items:start;flex-direction:column}
+}
+@media print{
+ header{padding:20px;background:var(--coffee)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .detail-btn,.reset{display:none}.scene{break-inside:avoid;box-shadow:none}
+ .stop-card{box-shadow:none}.modal{display:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="topline"><div class="brand">VeriFyre · Fraud &amp; Truth Shield</div><div class="tag">PROJECT JOURNEY MAP · 01 → DESTINATION</div></div>
+ <h1>From a <em>question</em><br>to a working project.</h1>
+ <p>A visual record of the decisions, problems, experiments and fixes that shaped VeriFyre — from the first architecture question to a publicly demonstrable Chrome extension.</p>
+ <div class="header-meta"><span class="pill">Chrome Extension · Manifest V3</span><span class="pill">FastAPI · Render</span><span class="pill">URL · UPI · News</span><span class="pill">Public portfolio / Private backend</span></div>
+</header>
+<main>
+ <section class="intro">
+  <div class="panel">
+   <h2>The journey in one line</h2>
+   <p>We did not start with a finished product. We started with questions: Where should the server run? How can a model recognise threats? What happens when the model misses a scam or flags a safe message? Each checkpoint records the question, the approach and what we learned.</p>
+   <div class="legend"><span><i class="dot" style="background:#d0a05e"></i> Question / decision</span><span><i class="dot" style="background:#7c927b"></i> Solution / action</span><span><i class="dot" style="background:#b77b69"></i> Test / issue</span></div>
+  </div>
+  <div class="panel">
+   <h2>Progress through the map</h2>
+   <p>Tick a checkpoint when you have personally confirmed it in your repository or live demo. The map remembers progress in this browser.</p>
+   <div class="progress-wrap"><div class="progress"><b id="progressBar"></b></div><span id="progressText">0 / 10</span></div>
+  </div>
+ </section>
+ <div class="journey-head"><div><h2 class="section-title">The park trail</h2><p>Follow the path from the first question to the destination. Open each checkpoint for the full story.</p></div><button class="reset" id="reset">Reset checkmarks</button></div>
+ <section class="scene" aria-label="Illustrated project journey map">
+  <svg class="landscape" viewBox="0 0 1200 1500" preserveAspectRatio="none" aria-hidden="true">
+   <g fill="#9eaf8d" opacity=".34"><circle cx="65" cy="120" r="72"/><circle cx="1110" cy="220" r="110"/><circle cx="80" cy="650" r="100"/><circle cx="1110" cy="1000" r="125"/><circle cx="130" cy="1320" r="110"/></g>
+   <g fill="#6f886d" opacity=".45"><path d="M70 300q-35-80 0-135q35 55 0 135m0-45q-70-25-75-75q60 10 75 75m0-12q68-25 75-77q-65 13-75 77" /><path d="M1100 550q-35-80 0-135q35 55 0 135m0-45q-70-25-75-75q60 10 75 75m0-12q68-25 75-77q-65 13-75 77"/></g>
+   <g fill="#b6a183" opacity=".45"><circle cx="250" cy="190" r="5"/><circle cx="285" cy="220" r="4"/><circle cx="970" cy="760" r="6"/><circle cx="930" cy="790" r="4"/><circle cx="210" cy="1100" r="5"/></g>
+  </svg>
+  <div class="thought t1">“Can people use it if my API only runs on localhost?”</div>
+  <div class="thought t2">“How will the model know a URL is harmful?”</div>
+  <div class="thought t3">“Why did a safe OTP warning get a fraud alert?”</div>
+  <div class="path"><svg viewBox="0 0 400 1500" preserveAspectRatio="none"><path d="M205 0 C40 120 355 170 205 300 S50 470 205 610 S355 790 205 930 S45 1110 205 1260 S310 1400 205 1500" fill="none" stroke="#fffaf0" stroke-width="66" stroke-linecap="round"/><path d="M205 0 C40 120 355 170 205 300 S50 470 205 610 S355 790 205 930 S45 1110 205 1260 S310 1400 205 1500" fill="none" stroke="#c9b69b" stroke-width="2.5" stroke-dasharray="9 13" stroke-linecap="round"/></svg></div>
+  <svg class="girl" viewBox="0 0 120 170" aria-label="Cartoon girl walking along the project path">
+   <ellipse cx="60" cy="158" rx="25" ry="6" fill="#594435" opacity=".2"/>
+   <path d="M44 104l-7 38 12 2 12-34m7-6 9 35 12-2-4-39" fill="#5a382e" stroke="#3c2b25" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M37 143q-12 4-10 11h23q4-8-8-11m31 0q-8 6-3 11h23q2-9-13-11" fill="#6e5142"/>
+   <path d="M37 61q-7 13-4 49 24 13 53 0 1-32-9-49z" fill="#a76f54" stroke="#4b3429" stroke-width="3"/>
+   <path d="M39 69q-20 7-20 33l11 3 15-25m31-11q18 5 23 26l-9 7-18-20" fill="#e4b58e" stroke="#4b3429" stroke-width="3" stroke-linecap="round"/>
+   <path d="M40 28q-4-19 19-21 26 1 25 29l-6 31-42-2z" fill="#4b3029"/>
+   <circle cx="61" cy="39" r="22" fill="#dba982" stroke="#4b3429" stroke-width="2.5"/>
+   <path d="M40 33q2-29 30-25 17 4 16 24-10-11-25-11-10 11-21 12" fill="#4b3029"/>
+   <circle cx="54" cy="40" r="2" fill="#33251f"/><circle cx="69" cy="40" r="2" fill="#33251f"/>
+   <path d="M57 50q5 4 10 0" fill="none" stroke="#9a5d4c" stroke-width="2" stroke-linecap="round"/>
+   <path d="M42 63q17 11 37 0l9 43q-29 14-57 0z" fill="#f1dfc8" stroke="#4b3429" stroke-width="3"/>
+   <path d="M46 105l-7 39m31-37 10 38" stroke="#4b3429" stroke-width="7" stroke-linecap="round"/>
+   <path d="M37 142l-7 13m49-10 7 10" stroke="#6e5142" stroke-width="7" stroke-linecap="round"/>
+   <path d="M85 73l15 20-7 6-15-18" fill="none" stroke="#dba982" stroke-width="7" stroke-linecap="round"/>
+   <path d="M95 91l9 6-8 12-10-7z" fill="#7c927b" stroke="#4b3429" stroke-width="2"/>
+  </svg>
+  <div class="girl-label">You · building VeriFyre</div>
+  <div class="stops" id="stops"></div>
+ </section>
+ <section style="margin-top:28px" class="panel">
+  <h2>Destination · What exists now</h2>
+  <p><b>VeriFyre</b> is a Chrome extension connected to a separately hosted FastAPI backend. It brings together URL screening, UPI/payment-message screening and AI-assisted news or screenshot analysis. The public repository is for the extension and documentation; backend implementation, model assets and private configuration remain in the private repository.</p>
+  <div class="legend" style="margin-top:14px">
+   <span><i class="dot" style="background:#7c927b"></i> Live backend deployed on Render</span>
+   <span><i class="dot" style="background:#d0a05e"></i> Public extension package prepared</span>
+   <span><i class="dot" style="background:#b77b69"></i> Testing and evidence still ongoing</span>
+  </div>
+ </section>
+</main>
+<footer><b>VeriFyre — Fraud &amp; Truth Shield</b><br>Project mapping records the development journey, not a claim of perfect detection. One successful example does not establish overall model accuracy. Continue testing safe and malicious inputs, review false positives and false negatives, and protect all credentials and private backend files.</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><div class="modal-head"><div><div class="stage" id="modalStage"></div><h2 id="modalTitle"></h2></div><button class="close" id="close" aria-label="Close">×</button></div><div id="modalBody"></div></div></div>
+<script>
+const stages=[
+{title:"Make it usable beyond one laptop",stage:"01 · Project foundation",q:"“If the backend runs on localhost, can someone else use the extension?”",solution:"Deploy API",steps:["Started with a local development setup.","Identified that localhost is reachable only from the developer’s machine.","Separated the browser extension from the backend service.","Deployed the FastAPI backend to Render and configured the extension to call the hosted API."],result:"A public API endpoint became available for the extension. Render’s free service may sleep when idle, so the first request can be delayed.",status:"done"},
+{title:"How will a URL be judged?",stage:"02 · URL detection",q:"“Can the model identify phishing and legitimate websites by itself? What if it has never seen a new malicious domain?”",solution:"ML + threat feeds",steps:["Used URL characteristics and the trained URL model as an advisory signal.","Added URLhaus checks for known malicious URLs.","Added Phishing.Database hostname checks.","Kept model score and threat-intelligence evidence conceptually separate."],result:"URL screening became layered rather than relying on the model alone. A URL absent from a feed is not automatically safe; feeds can be incomplete or unavailable.",status:"done"},
+{title:"One extension, three checks",stage:"03 · System design",q:"“How can one Chrome extension handle URL, UPI and news verification without mixing their logic?”",solution:"Separate routes",steps:["Designed a Manifest V3 extension with popup, content script and background service worker.","Created separate FastAPI endpoints: /check-url, /check-upi and /verify-news.","Added /health for service availability.","Backend validates input, routes it to the relevant module and formats the response."],result:"A single interface can access three distinct processing paths through the backend.",status:"done"},
+{title:"The UPI model missed a scam",stage:"04 · False negative",q:"“The message says the bank account will be suspended and asks for UPI details. Why did the model not flag it?”",solution:"Safety rules",steps:["Tested the account-suspension message.","Observed model_risk_score 18 and model_flagged false.","Kept the original four model features to avoid feature drift.","Added a deterministic credential-harvesting rule for pressure language and requests for sensitive details."],result:"The live test returned is_fraud true, risk_score 99, rule_triggered true and rule_name account_suspension_credential_harvesting. The 99 score is a rule-triggered alert score, not a calibrated 99% probability.",status:"done"},
+{title:"A safe warning was flagged",stage:"05 · False positive",q:"“Why did ‘Never share your OTP or UPI PIN’ trigger a fraud alert?”",solution:"Context override",steps:["Tested a protective banking-safety message in the extension.","Observed an incorrect FRAUD ALERT with 59% risk.","Identified that the model could still flag the message even when protective wording was recognised.","Changed decision logic so a recognised protective warning can override an ML-only flag, while a direct credential request remains suspicious."],result:"After the correction, the same protective message displayed as normal with 0% risk. This confirms this test case only; broader testing is still needed.",status:"done"},
+{title:"How can news claims be checked?",stage:"06 · News analysis",q:"“A claim or screenshot may be fake. How can the extension analyse it?”",solution:"Gemini API",steps:["Added a news claim input and optional screenshot upload.","Connected the /verify-news endpoint to the configured Gemini service.","The service returns AI-assisted analysis for the supplied claim or image.","Prepared credible-claim and fabricated-claim test examples."],result:"The news-analysis workflow is implemented. The prepared examples are not proof of accuracy; record actual outputs and compare important claims with reliable independent sources.",status:"done"},
+{title:"How can people install it?",stage:"07 · Distribution",q:"“If someone visits GitHub, how can they download and try the extension?”",solution:"ZIP package",steps:["Collected manifest.json, background.js, content.js, popup.html, popup.js, theme.css and logo.png.","Packaged the seven extension files into VeriFyre-Chrome-Extension.zip.","Prepared an installation guide using Chrome Developer mode and Load unpacked.","Planned a GitHub Release or repository download link."],result:"Manual installation is the current path. A Chrome Web Store listing would be needed for the usual one-click Add to Chrome experience. Confirm the ZIP is uploaded and test it from a fresh extraction.",status:"pending"},
+{title:"What should be public?",stage:"08 · Privacy & source control",q:"“Can the public test the extension without receiving the backend code, models or API keys?”",solution:"Public / private split",steps:["Kept extension source and project documentation in the public VeriFyre repository.","Kept server.py, model assets, internal logic and private configuration in VeriFyre_backend.","Used Render to run the backend independently.","Kept secrets out of the public repository; the API URL itself is not a secret and still needs rate limits and abuse protection."],result:"Visitors can inspect the extension and call the hosted service without seeing the private backend source. Do not commit .env files, keys, model assets or private browser profiles.",status:"done"},
+{title:"How will the work be demonstrated?",stage:"09 · Evidence & documentation",q:"“How can someone understand what was built and see proof that it works?”",solution:"Report + evidence",steps:["Prepared a README with features, architecture, setup and limitations.","Created an installation guide and architecture diagram.","Prepared a project report and a test-case evidence PDF with screenshots.","Organised public repository folders for downloads and documents."],result:"Documentation and test evidence are prepared. Verify the final PDF names and links in GitHub, and use genuine screenshots from the final deployed build.",status:"done"},
+{title:"Is it ready to call finished?",stage:"10 · Validation & destination",q:"“Do a few successful examples prove the system is accurate and ready for everyone?”",solution:"Regression tests",steps:["Retest the account-suspension scam after the protective-message fix.","Test safe and suspicious URLs.","Test a credible claim and a fabricated claim; capture actual responses.","Install the ZIP from scratch, check all three modules and review backend availability, input validation and rate limits."],result:"The protective UPI test has passed after the fix. The account-suspension test should be retested after that fix, and the URL/news cases should be recorded from actual runs. Do not claim overall accuracy until a broader labelled evaluation is completed.",status:"pending"}
+];
+const stops=document.getElementById('stops');
+const modal=document.getElementById('modal');
+const completedKey='verifire-map-checks-v1';
+let checked={};
+try{checked=JSON.parse(localStorage.getItem(completedKey)||'{}')}catch(e){}
+function updateProgress(){
+ const n=Object.values(checked).filter(Boolean).length;
+ document.getElementById('progressBar').style.width=(n/stages.length*100)+'%';
+ document.getElementById('progressText').textContent=`${n} / ${stages.length}`;
+}
+function render(){
+ stops.innerHTML='';
+ stages.forEach((s,i)=>{
+  const el=document.createElement('article');el.className='stop';
+  const done=!!checked[i];
+  el.innerHTML=`<div class="stop-card">
+   <div class="stop-top"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="stage">${s.stage}</span><span class="status ${done?'done':s.status==='pending'?'pending':''}">${done?'Confirmed':s.status==='pending'?'To verify':'Mapped'}</span></div>
+   <h3>${s.title}</h3>
+   <div class="question">${s.q}</div>
+   <div class="solution"><b>Short solution:</b> ${s.solution}</div>
+   <div class="mini">${s.steps[0]}</div>
+   <button class="detail-btn" data-open="${i}">Explore checkpoint ↗</button>
+   </div>`;
+  stops.appendChild(el);
+ });
+ updateProgress();
+}
+function openStage(i){
+ const s=stages[i];
+ document.getElementById('modalStage').textContent=s.stage;
+ document.getElementById('modalTitle').textContent=s.title;
+ document.getElementById('modalBody').innerHTML=
+ `<h4>Question that came up</h4><p>${s.q}</p>
+ <h4>What we tried / steps taken</h4><p>${s.steps.map((x,j)=>`${j+1}. ${x}`).join('<br>')}</p>
+ <h4>Solution in short</h4><p><b>${s.solution}</b></p>
+ <h4>Observed output / learning</h4><p>${s.result}</p>
+ <h4>Mark this checkpoint</h4><p><label style="display:flex;gap:9px;align-items:center;margin-top:8px"><input id="checkStage" type="checkbox" ${checked[i]?'checked':''}> I have confirmed this checkpoint in the project.</label></p>`;
+ document.getElementById('checkStage').addEventListener('change',e=>{checked[i]=e.target.checked;localStorage.setItem(completedKey,JSON.stringify(checked));render();});
+ modal.classList.add('open');
+}
+stops.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openStage(Number(b.dataset.open));});
+document.getElementById('close').onclick=()=>modal.classList.remove('open');
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+document.getElementById('reset').onclick=()=>{checked={};localStorage.removeItem(completedKey);render()};
+render();
+</script>
+</body>
+</html>
